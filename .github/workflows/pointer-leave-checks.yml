@@ -34,24 +34,24 @@ jobs:
           [Setup]
           AppId=OverTranslatePointerLeaveTest
           AppName=OverTranslate Pointer Leave Test
-          AppVersion=2.15.1-test.3
+          AppVersion=2.15.1-test.4
           DefaultDirName={localappdata}\Programs\OverTranslatePointerLeaveTest
           PrivilegesRequired=lowest
           ArchitecturesAllowed=x64compatible
           OutputDir=installer
-          OutputBaseFilename=OverTranslate-500ms-R3-Setup-x64
+          OutputBaseFilename=OverTranslate-200ms-R4-Setup-x64
           Compression=zip
           UninstallDisplayIcon={app}\OverTranslate.exe
           [Files]
           Source: "portable\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
           [Icons]
-          Name: "{userprograms}\OverTranslate 500ms R3"; Filename: "{app}\OverTranslate.exe"; WorkingDir: "{app}"
-          Name: "{userdesktop}\OverTranslate 500ms R3"; Filename: "{app}\OverTranslate.exe"; WorkingDir: "{app}"
+          Name: "{userprograms}\OverTranslate 200ms R4"; Filename: "{app}\OverTranslate.exe"; WorkingDir: "{app}"
+          Name: "{userdesktop}\OverTranslate 200ms R4"; Filename: "{app}\OverTranslate.exe"; WorkingDir: "{app}"
           '@ | Set-Content -Encoding ascii setup.iss
           & $compiler setup.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Get-FileHash installer\*.exe
-      - name: Install and verify R3 toolbar in installed assembly
+      - name: Install and verify R4 toolbar in installed assembly
         shell: pwsh
         run: |
           $exe = (Get-Item installer\*.exe).FullName
@@ -66,6 +66,6 @@ jobs:
           }
       - uses: actions/upload-artifact@v4
         with:
-          name: OverTranslate-500ms-R3-Setup-x64
+          name: OverTranslate-200ms-R4-Setup-x64
           path: installer/*.exe
           if-no-files-found: error
