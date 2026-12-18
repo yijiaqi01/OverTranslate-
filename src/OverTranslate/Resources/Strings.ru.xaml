@@ -978,7 +978,7 @@
     <sys:String x:Key="S.Toolbar.CloseAfterCopy">Закрывать после снимка</sys:String>
     <sys:String x:Key="S.Toolbar.CloseAfterCopyTip">Завершает снимок экрана, как только «Снимок» скопирует его в буфер обмена</sys:String>
     <sys:String x:Key="S.Toolbar.CloseOnPointerLeave">Закрывать при уходе курсора</sys:String>
-    <sys:String x:Key="S.Toolbar.CloseOnPointerLeaveTip">После перевода окно закроется, если курсор находится вне области и панели по умолчанию 0,5 секунды.</sys:String>
+    <sys:String x:Key="S.Toolbar.CloseOnPointerLeaveTip">После перевода окно закроется, если курсор находится вне области и панели по умолчанию 0,2 секунды.</sys:String>
     <sys:String x:Key="S.Toolbar.CopyOnCtrlC">Копировать снимок по Ctrl+C</sys:String>
     <sys:String x:Key="S.Toolbar.CopyOnCtrlCTip">После выделения нажмите Ctrl+C, чтобы сделать снимок</sys:String>
     <sys:String x:Key="S.Toolbar.MoreTranslation">Перевод</sys:String>
