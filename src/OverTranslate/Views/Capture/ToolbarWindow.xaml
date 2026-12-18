@@ -699,6 +699,14 @@
                                               Content="{DynamicResource S.Toolbar.CloseOnPointerLeave}"
                                               ToolTip="{DynamicResource S.Toolbar.CloseOnPointerLeaveTip}"
                                               Checked="CloseOnPointerLeaveSwitch_Changed" Unchecked="CloseOnPointerLeaveSwitch_Changed"/>
+                                    <DockPanel Margin="12,0,12,6" IsEnabled="{Binding IsChecked, ElementName=CloseOnPointerLeaveSwitch}">
+                                        <TextBlock DockPanel.Dock="Right" Width="52" VerticalAlignment="Center"
+                                                   Style="{StaticResource MoreSectionHeader}" Margin="6,0,0,0" TextAlignment="Right"
+                                                   Text="{Binding Value, ElementName=LeaveSeconds, StringFormat={}{0:0.0} s}"/>
+                                        <Slider x:Name="LeaveSeconds" Minimum="0.1" Maximum="5" TickFrequency="0.1"
+                                                SmallChange="0.1" LargeChange="0.5" IsSnapToTickEnabled="True"
+                                                VerticalAlignment="Center" AutomationProperties.Name="{DynamicResource S.Toolbar.CloseOnPointerLeave}"/>
+                                    </DockPanel>
                                     <!-- Takes effect from the next selection: it is read the moment a
                                          selection is finished, and this one already was. -->
                                     <CheckBox x:Name="AutoTranslateSwitch" Style="{StaticResource ToolbarMenuToggle}"
