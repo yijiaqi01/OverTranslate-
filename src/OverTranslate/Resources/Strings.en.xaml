@@ -986,6 +986,8 @@ same settings, the same seed usually gives the same output.</sys:String>
     <sys:String x:Key="S.Toolbar.DebugAssistOn">{0} on</sys:String>
     <sys:String x:Key="S.Toolbar.CloseAfterCopy">Close after screenshot</sys:String>
     <sys:String x:Key="S.Toolbar.CloseAfterCopyTip">Ends the capture once "Screenshot" has copied it to the clipboard</sys:String>
+    <sys:String x:Key="S.Toolbar.CloseOnPointerLeave">Close when pointer leaves</sys:String>
+    <sys:String x:Key="S.Toolbar.CloseOnPointerLeaveTip">After translation, close when the pointer stays outside the selection and toolbar for 0.5 seconds by default.</sys:String>
     <sys:String x:Key="S.Toolbar.CopyOnCtrlC">Copy screenshot with Ctrl+C</sys:String>
     <sys:String x:Key="S.Toolbar.CopyOnCtrlCTip">After selecting, press Ctrl+C to take a screenshot</sys:String>
     <sys:String x:Key="S.Toolbar.MoreTranslation">Translation</sys:String>
