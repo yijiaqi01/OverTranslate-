@@ -99,6 +99,7 @@ public partial class ToolbarWindow : Window, ICaptureToolbarButtons
         _selPhysHeight = selPhysHeight;
 
         InitializeComponent();
+        InitializePointerLeaveAutoClose();
         // The card the info mark opens is a popup of its own; its tags follow the switch through this.
         foreach (var tag in FilterNumbersTags.Children.OfType<System.Windows.Controls.ContentControl>())
             tag.Tag = FilterNumbersSwitch;
@@ -482,6 +483,7 @@ public partial class ToolbarWindow : Window, ICaptureToolbarButtons
     private void SetBusy(bool busy, string busyLabelKey)
     {
         _isBusy = busy;
+        _pointerLeaveCountdown.Reset();
         _busyLabelKey = busyLabelKey;
         if (busy) HideEngineBadge(); // stale badge shouldn't linger while the next batch runs
         RenderTranslateButton();
@@ -553,6 +555,7 @@ public partial class ToolbarWindow : Window, ICaptureToolbarButtons
     public void SetTranslationState(bool hasTranslated)
     {
         _hasTranslated = hasTranslated;
+        _pointerLeaveCountdown.Reset();
         RenderCopyTextButton();
         RenderTranslateButton();
     }
@@ -803,6 +806,8 @@ public partial class ToolbarWindow : Window, ICaptureToolbarButtons
         SaveScreenshotSwitch.IsChecked = SettingsService.Instance.Current.SaveScreenshotToDisk;
         CloseAfterCopySwitch.IsChecked = SettingsService.Instance.Current.Capture.CloseAfterCopy;
         CopyOnCtrlCSwitch.IsChecked = SettingsService.Instance.Current.Capture.CopyOnCtrlC;
+        CloseOnPointerLeaveSwitch.IsChecked = SettingsService.Instance.Current.Capture.CloseOnPointerLeave;
+        _pointerLeaveCountdown.Reset();
         ModelHintSwitch.IsChecked = SettingsService.Instance.Current.Capture.ShowModelHint;
         FilterNumbersSwitch.IsChecked = SettingsService.Instance.Current.Capture.FilterNumbersAndAbbreviations;
         _syncingCapture = false;
@@ -842,6 +847,11 @@ public partial class ToolbarWindow : Window, ICaptureToolbarButtons
     private void CloseAfterCopySwitch_Changed(object sender, RoutedEventArgs e)
     {
         if (!_syncingCapture) SettingsService.Instance.UpdateCaptureOptions(closeAfterCopy: CloseAfterCopySwitch.IsChecked == true);
+    }
+
+    private void CloseOnPointerLeaveSwitch_Changed(object sender, RoutedEventArgs e)
+    {
+        if (!_syncingCapture) SettingsService.Instance.UpdateCaptureOptions(closeOnPointerLeave: CloseOnPointerLeaveSwitch.IsChecked == true);
     }
 
     // The key itself is put on and taken off by MainWindow, which hears the same change.
