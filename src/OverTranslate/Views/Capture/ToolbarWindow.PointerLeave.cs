@@ -11,6 +11,24 @@ public partial class ToolbarWindow
 
     private void InitializePointerLeaveAutoClose()
     {
+        var capture = SettingsService.Instance.Current.Capture;
+        LeaveSeconds.Value = Math.Clamp(capture.AutoCloseDelayMs, 100, 5000) / 1000.0;
+        var saveDelay = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(300) };
+        void FlushDelay()
+        {
+            if (!saveDelay.IsEnabled) return;
+            saveDelay.Stop();
+            SettingsService.Instance.Save();
+        }
+        saveDelay.Tick += (_, _) => FlushDelay();
+        Closed += (_, _) => FlushDelay();
+        LeaveSeconds.ValueChanged += (_, _) =>
+        {
+            _pointerLeaveCountdown.Reset();
+            capture.AutoCloseDelayMs = (int)Math.Round(LeaveSeconds.Value * 1000);
+            saveDelay.Stop();
+            saveDelay.Start();
+        };
         Loaded += (_, _) =>
         {
             if (_pointerLeaveTimer != null) return;
@@ -62,7 +80,7 @@ public partial class ToolbarWindow
         bool inside = selection.Contains(point) || toolbar.Contains(point);
 
         if (!_pointerLeaveCountdown.ShouldClose(true, inside, Environment.TickCount64,
-                settings.PointerLeaveDelayMs)) return;
+                (int)Math.Round(LeaveSeconds.Value * 1000))) return;
 
         StopPointerLeaveTimer();
         CloseAllRequested?.Invoke(this, EventArgs.Empty);
