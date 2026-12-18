@@ -593,13 +593,20 @@
                              promises more things to do, and people looking for a setting did not look
                              there. Just 設定: the bar is already 截圖翻譯's, so there is nothing else
                              it could be the settings of. -->
-                        <CheckBox x:Name="PointerLeaveQuickSwitch" VerticalAlignment="Center"
-                                  Margin="6,0" Foreground="{Binding Foreground, ElementName=MoreBtn}"
-                                  ToolTip="{DynamicResource S.Toolbar.CloseOnPointerLeaveTip}"
-                                  AutomationProperties.Name="{DynamicResource S.Toolbar.CloseOnPointerLeave}"
-                                  IsChecked="{Binding IsChecked, ElementName=CloseOnPointerLeaveSwitch, Mode=TwoWay}">
-                            <TextBlock Text="0.5s · R2" FontWeight="SemiBold"/>
-                        </CheckBox>
+                        <ToggleButton x:Name="PointerLeaveQuickSwitch"
+                                Style="{StaticResource ToolbarIconActionToggleButton}"
+                                ToolTip="{DynamicResource S.Toolbar.CloseOnPointerLeaveTip}"
+                                AutomationProperties.Name="{DynamicResource S.Toolbar.CloseOnPointerLeave}"
+                                IsChecked="{Binding IsChecked, ElementName=CloseOnPointerLeaveSwitch, Mode=TwoWay}">
+                            <Grid Style="{StaticResource ToolbarActionIcon}" Margin="0">
+                                <Grid Style="{StaticResource ToolbarActionDrawing}">
+                                    <Path Style="{StaticResource ToolbarActionStroke}"
+                                          Data="M9,3.9 A6.45,6.45 0 1 1 9,16.8 A6.45,6.45 0 1 1 9,3.9 Z"/>
+                                    <Path Style="{StaticResource ToolbarActionStroke}"
+                                          Data="M7,1.2 H11 M9,1.2 V3.8 M13.7,5.7 L15.2,4.2 M9,6.8 V10.35 L11.5,11.8"/>
+                                </Grid>
+                            </Grid>
+                        </ToggleButton>
                         <Button x:Name="MoreBtn" Style="{StaticResource ToolbarIconButton}"
                                 Width="30" Height="30" Margin="2,0,0,0"
                                 ToolTip="{DynamicResource S.Shell.Settings}"
