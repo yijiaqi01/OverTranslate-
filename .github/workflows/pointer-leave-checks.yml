@@ -34,25 +34,38 @@ jobs:
           [Setup]
           AppId=OverTranslatePointerLeaveTest
           AppName=OverTranslate Pointer Leave Test
-          AppVersion=2.15.1-test
+          AppVersion=2.15.1-test.2
           DefaultDirName={localappdata}\Programs\OverTranslatePointerLeaveTest
           PrivilegesRequired=lowest
           ArchitecturesAllowed=x64compatible
           OutputDir=installer
-          OutputBaseFilename=OverTranslate-500ms-Setup-x64
+          OutputBaseFilename=OverTranslate-500ms-R2-Setup-x64
           Compression=zip
           UninstallDisplayIcon={app}\OverTranslate.exe
           [Files]
           Source: "portable\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
           [Icons]
-          Name: "{userprograms}\OverTranslate 500ms Test"; Filename: "{app}\OverTranslate.exe"; WorkingDir: "{app}"
-          Name: "{userdesktop}\OverTranslate 500ms Test"; Filename: "{app}\OverTranslate.exe"; WorkingDir: "{app}"
+          Name: "{userprograms}\OverTranslate 500ms R2"; Filename: "{app}\OverTranslate.exe"; WorkingDir: "{app}"
+          Name: "{userdesktop}\OverTranslate 500ms R2"; Filename: "{app}\OverTranslate.exe"; WorkingDir: "{app}"
           '@ | Set-Content -Encoding ascii setup.iss
           & $compiler setup.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Get-FileHash installer\*.exe
+      - name: Install and verify R2 toolbar in installed assembly
+        shell: pwsh
+        run: |
+          $exe = (Get-Item installer\*.exe).FullName
+          $result = Start-Process $exe -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-' -Wait -PassThru
+          if ($result.ExitCode -ne 0) { throw "Setup failed" }
+          $dll = Join-Path $env:LOCALAPPDATA 'Programs\OverTranslatePointerLeaveTest\OverTranslate.dll'
+          if ((Get-FileHash $dll).Hash -ne (Get-FileHash portable\OverTranslate.dll).Hash) { throw "Installed DLL differs" }
+          $data = [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes($dll))
+          foreach ($field in 'PointerLeaveQuickSwitch','CloseOnPointerLeaveSwitch','PointerLeaveTick') {
+            if (!$data.Contains($field)) { throw "Missing $field" }
+            Write-Host "Verified $field"
+          }
       - uses: actions/upload-artifact@v4
         with:
-          name: OverTranslate-500ms-Setup-x64
+          name: OverTranslate-500ms-R2-Setup-x64
           path: installer/*.exe
           if-no-files-found: error
