@@ -72,6 +72,9 @@ public partial class App
         if (!createdNew)
         {
             // Another instance is already running — signal it to show the window and exit
+            System.Windows.MessageBox.Show(
+                "已有 OverTranslate 在运行。请从系统托盘退出旧版本，再启动 OverTranslate 500ms R2。若已在使用 R2，可直接关闭此提示。",
+                "OverTranslate 500ms R2");
             _activateEvent.Set();
             _activateEvent.Dispose();
             Shutdown();
