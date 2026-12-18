@@ -55,6 +55,12 @@ public class CaptureSettings
     /// </remarks>
     public bool CloseAfterCopy { get; set; } = false;
 
+    /// <summary>End a completed translation after the pointer leaves the capture and toolbar.</summary>
+    public bool CloseOnPointerLeave { get; set; } = true;
+
+    /// <summary>Continuous time outside the capture area before automatic close, in milliseconds.</summary>
+    public int PointerLeaveDelayMs { get; set; } = 500;
+
     /// <summary>
     /// Whether Ctrl+C, once a selection is drawn, does what pressing 截圖 does. Off by default, and a
     /// settings file written before it existed reads as off; set from the toolbar's 設定 menu (#445).
