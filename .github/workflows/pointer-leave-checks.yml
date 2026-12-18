@@ -34,24 +34,24 @@ jobs:
           [Setup]
           AppId=OverTranslatePointerLeaveTest
           AppName=OverTranslate Pointer Leave Test
-          AppVersion=2.15.1-test.4
+          AppVersion=2.15.1-test.5
           DefaultDirName={localappdata}\Programs\OverTranslatePointerLeaveTest
           PrivilegesRequired=lowest
           ArchitecturesAllowed=x64compatible
           OutputDir=installer
-          OutputBaseFilename=OverTranslate-200ms-R4-Setup-x64
+          OutputBaseFilename=OverTranslate-200ms-R5-Setup-x64
           Compression=zip
           UninstallDisplayIcon={app}\OverTranslate.exe
           [Files]
           Source: "portable\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
           [Icons]
-          Name: "{userprograms}\OverTranslate 200ms R4"; Filename: "{app}\OverTranslate.exe"; WorkingDir: "{app}"
-          Name: "{userdesktop}\OverTranslate 200ms R4"; Filename: "{app}\OverTranslate.exe"; WorkingDir: "{app}"
+          Name: "{userprograms}\OverTranslate 200ms R5"; Filename: "{app}\OverTranslate.exe"; WorkingDir: "{app}"
+          Name: "{userdesktop}\OverTranslate 200ms R5"; Filename: "{app}\OverTranslate.exe"; WorkingDir: "{app}"
           '@ | Set-Content -Encoding ascii setup.iss
           & $compiler setup.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Get-FileHash installer\*.exe
-      - name: Install and verify R4 toolbar in installed assembly
+      - name: Install and verify R5 toolbar in installed assembly
         shell: pwsh
         run: |
           $exe = (Get-Item installer\*.exe).FullName
@@ -60,12 +60,12 @@ jobs:
           $dll = Join-Path $env:LOCALAPPDATA 'Programs\OverTranslatePointerLeaveTest\OverTranslate.dll'
           if ((Get-FileHash $dll).Hash -ne (Get-FileHash portable\OverTranslate.dll).Hash) { throw "Installed DLL differs" }
           $data = [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes($dll))
-          foreach ($field in 'PointerLeaveQuickSwitch','CloseOnPointerLeaveSwitch','PointerLeaveTick') {
+          foreach ($field in 'PointerLeaveQuickSwitch','CloseOnPointerLeaveSwitch','PointerLeaveTick','LeaveSeconds','get_AutoCloseDelayMs') {
             if (!$data.Contains($field)) { throw "Missing $field" }
             Write-Host "Verified $field"
           }
       - uses: actions/upload-artifact@v4
         with:
-          name: OverTranslate-200ms-R4-Setup-x64
+          name: OverTranslate-200ms-R5-Setup-x64
           path: installer/*.exe
           if-no-files-found: error
