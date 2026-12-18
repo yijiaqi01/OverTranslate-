@@ -989,7 +989,7 @@
     <sys:String x:Key="S.Toolbar.CloseAfterCopy">スクリーンショット後に閉じる</sys:String>
     <sys:String x:Key="S.Toolbar.CloseAfterCopyTip">「スクリーンショット」でクリップボードにコピーしたら、そのまま終了します</sys:String>
     <sys:String x:Key="S.Toolbar.CloseOnPointerLeave">マウスが離れたら閉じる</sys:String>
-    <sys:String x:Key="S.Toolbar.CloseOnPointerLeaveTip">翻訳後、選択範囲とツールバーからポインターが離れると既定で0.5秒後に閉じます。</sys:String>
+    <sys:String x:Key="S.Toolbar.CloseOnPointerLeaveTip">翻訳後、選択範囲とツールバーからポインターが離れると既定で0.2秒後に閉じます。</sys:String>
     <sys:String x:Key="S.Toolbar.CopyOnCtrlC">Ctrl+C でスクリーンショットをコピー</sys:String>
     <sys:String x:Key="S.Toolbar.CopyOnCtrlCTip">範囲選択後、Ctrl+C でスクリーンショットを撮れます</sys:String>
     <sys:String x:Key="S.Toolbar.MoreTranslation">翻訳</sys:String>
