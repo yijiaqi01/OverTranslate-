@@ -342,7 +342,7 @@ public class SettingsService
 
     public void UpdateCaptureOptions(
         bool? autoTranslate = null, bool? saveScreenshot = null, bool? closeAfterCopy = null,
-        bool? filterNumbers = null, bool? copyOnCtrlC = null)
+        bool? filterNumbers = null, bool? copyOnCtrlC = null, bool? closeOnPointerLeave = null)
     {
         var current = Current;
         var auto = autoTranslate ?? current.AutoTranslateAfterSelection;
@@ -350,14 +350,16 @@ public class SettingsService
         var close = closeAfterCopy ?? current.Capture.CloseAfterCopy;
         var filter = filterNumbers ?? current.Capture.FilterNumbersAndAbbreviations;
         var ctrlC = copyOnCtrlC ?? current.Capture.CopyOnCtrlC;
+        var pointerLeave = closeOnPointerLeave ?? current.Capture.CloseOnPointerLeave;
         if (auto == current.AutoTranslateAfterSelection && save == current.SaveScreenshotToDisk &&
             close == current.Capture.CloseAfterCopy && filter == current.Capture.FilterNumbersAndAbbreviations &&
-            ctrlC == current.Capture.CopyOnCtrlC) return;
+            ctrlC == current.Capture.CopyOnCtrlC && pointerLeave == current.Capture.CloseOnPointerLeave) return;
         current.AutoTranslateAfterSelection = auto;
         current.SaveScreenshotToDisk = save;
         current.Capture.CloseAfterCopy = close;
         current.Capture.FilterNumbersAndAbbreviations = filter;
         current.Capture.CopyOnCtrlC = ctrlC;
+        current.Capture.CloseOnPointerLeave = pointerLeave;
         Save();
         CaptureOptionsChanged?.Invoke(this, EventArgs.Empty);
     }
