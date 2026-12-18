@@ -8,7 +8,7 @@ After a screenshot-translation capture is completed, the user wants the capture 
 ## Intended behavior
 - Add a dedicated setting; do not reuse `Capture.CloseAfterCopy` (that setting closes only after the Screenshot button copies an image).
 - Default: enabled in this customized fork; the toolbar setting can turn it off.
-- Default delay: 500 ms (Capture.PointerLeaveDelayMs in settings).
+- Default delay: 200 ms (Capture.PointerLeaveDelayMs in settings).
 - Start the countdown only when the capture UI is in a completed/idle state.
 - Treat the capture toolbar and translation overlay as one logical hover region. Moving between them must not trigger closure.
 - Cancel the countdown immediately when the pointer re-enters either surface.
