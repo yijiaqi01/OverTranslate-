@@ -593,6 +593,13 @@
                              promises more things to do, and people looking for a setting did not look
                              there. Just 設定: the bar is already 截圖翻譯's, so there is nothing else
                              it could be the settings of. -->
+                        <CheckBox x:Name="PointerLeaveQuickSwitch" VerticalAlignment="Center"
+                                  Margin="6,0" Foreground="{Binding Foreground, ElementName=MoreBtn}"
+                                  ToolTip="{DynamicResource S.Toolbar.CloseOnPointerLeaveTip}"
+                                  AutomationProperties.Name="{DynamicResource S.Toolbar.CloseOnPointerLeave}"
+                                  IsChecked="{Binding IsChecked, ElementName=CloseOnPointerLeaveSwitch, Mode=TwoWay}">
+                            <TextBlock Text="0.5s · R2" FontWeight="SemiBold"/>
+                        </CheckBox>
                         <Button x:Name="MoreBtn" Style="{StaticResource ToolbarIconButton}"
                                 Width="30" Height="30" Margin="2,0,0,0"
                                 ToolTip="{DynamicResource S.Shell.Settings}"
@@ -680,6 +687,11 @@
                                     </StackPanel.Resources>
 
                                     <TextBlock Text="{DynamicResource S.Toolbar.MoreTranslation}" Style="{StaticResource MoreSectionHeader}"/>
+                                    <CheckBox x:Name="CloseOnPointerLeaveSwitch" Style="{StaticResource ToolbarMenuToggle}"
+                                              Tag="&#xE8C8;"
+                                              Content="{DynamicResource S.Toolbar.CloseOnPointerLeave}"
+                                              ToolTip="{DynamicResource S.Toolbar.CloseOnPointerLeaveTip}"
+                                              Checked="CloseOnPointerLeaveSwitch_Changed" Unchecked="CloseOnPointerLeaveSwitch_Changed"/>
                                     <!-- Takes effect from the next selection: it is read the moment a
                                          selection is finished, and this one already was. -->
                                     <CheckBox x:Name="AutoTranslateSwitch" Style="{StaticResource ToolbarMenuToggle}"
@@ -767,11 +779,7 @@
                                               Checked="CopyOnCtrlCSwitch_Changed" Unchecked="CopyOnCtrlCSwitch_Changed"/>
 
                                     <TextBlock Text="{DynamicResource S.Toolbar.MoreOther}" Style="{StaticResource MoreSectionHeaderAfter}"/>
-                                    <CheckBox x:Name="CloseOnPointerLeaveSwitch" Style="{StaticResource ToolbarMenuToggle}"
-                                              Tag="&#xE8C8;"
-                                              Content="{DynamicResource S.Toolbar.CloseOnPointerLeave}"
-                                              ToolTip="{DynamicResource S.Toolbar.CloseOnPointerLeaveTip}"
-                                              Checked="CloseOnPointerLeaveSwitch_Changed" Unchecked="CloseOnPointerLeaveSwitch_Changed"/>
+
                                     <!-- The model footer under this bar (CaptureSettings.ShowModelHint).
                                          This bar's own: the realtime page shows its line regardless.
                                          Put positively, like the two above it — ticked turns something on. -->
