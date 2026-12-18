@@ -1,6 +1,6 @@
 # Pointer-leave auto-close enhancement
 
-Status: implemented in source; Windows build and interactive acceptance pending.
+Status: implemented in source; interactive R5 acceptance pending.
 
 ## User problem
 After a screenshot-translation capture is completed, the user wants the capture UI to close automatically after the pointer leaves the translation/capture UI, without clicking the close button.
@@ -8,7 +8,7 @@ After a screenshot-translation capture is completed, the user wants the capture 
 ## Intended behavior
 - Add a dedicated setting; do not reuse `Capture.CloseAfterCopy` (that setting closes only after the Screenshot button copies an image).
 - Default: enabled in this customized fork; the toolbar setting can turn it off.
-- Default delay: 200 ms (Capture.PointerLeaveDelayMs in settings).
+- Default delay: 200 ms (Capture.AutoCloseDelayMs in settings, adjustable from 0.1 to 5 seconds in 0.1-second increments via the toolbar menu).
 - Start the countdown only when the capture UI is in a completed/idle state.
 - Treat the capture toolbar and translation overlay as one logical hover region. Moving between them must not trigger closure.
 - Cancel the countdown immediately when the pointer re-enters either surface.
