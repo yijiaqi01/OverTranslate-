@@ -59,12 +59,7 @@ public class CaptureSettings
     public bool CloseOnPointerLeave { get; set; } = true;
 
     /// <summary>Continuous time outside the capture area before automatic close, in milliseconds.</summary>
-    private int _pointerLeaveDelayMs = 200;
-    public int PointerLeaveDelayMs
-    {
-        get => _pointerLeaveDelayMs;
-        set => _pointerLeaveDelayMs = value == 500 ? 200 : value; // Migrate the R2 default.
-    }
+    public int AutoCloseDelayMs { get; set; } = 200;
 
     /// <summary>
     /// Whether Ctrl+C, once a selection is drawn, does what pressing 截圖 does. Off by default, and a
