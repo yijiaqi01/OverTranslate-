@@ -1008,7 +1008,7 @@
     <sys:String x:Key="S.Toolbar.CloseAfterCopy">截圖後自動關閉</sys:String>
     <sys:String x:Key="S.Toolbar.CloseAfterCopyTip">按下「截圖」複製到剪貼簿後，直接結束截圖翻譯</sys:String>
     <sys:String x:Key="S.Toolbar.CloseOnPointerLeave">移出後自動關閉</sys:String>
-    <sys:String x:Key="S.Toolbar.CloseOnPointerLeaveTip">翻譯完成後，滑鼠離開選區及工具列預設 0.5 秒即關閉；移回可取消</sys:String>
+    <sys:String x:Key="S.Toolbar.CloseOnPointerLeaveTip">翻譯完成後，滑鼠離開選區及工具列預設 0.2 秒即關閉；移回可取消</sys:String>
     <sys:String x:Key="S.Toolbar.CopyOnCtrlC">Ctrl+C 複製截圖</sys:String>
     <sys:String x:Key="S.Toolbar.CopyOnCtrlCTip">框選完成後，按 Ctrl+C 即可截圖</sys:String>
     <sys:String x:Key="S.Toolbar.MoreTranslation">翻譯</sys:String>
