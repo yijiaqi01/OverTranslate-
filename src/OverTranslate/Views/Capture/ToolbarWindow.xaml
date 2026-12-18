@@ -767,6 +767,11 @@
                                               Checked="CopyOnCtrlCSwitch_Changed" Unchecked="CopyOnCtrlCSwitch_Changed"/>
 
                                     <TextBlock Text="{DynamicResource S.Toolbar.MoreOther}" Style="{StaticResource MoreSectionHeaderAfter}"/>
+                                    <CheckBox x:Name="CloseOnPointerLeaveSwitch" Style="{StaticResource ToolbarMenuToggle}"
+                                              Tag="&#xE8C8;"
+                                              Content="{DynamicResource S.Toolbar.CloseOnPointerLeave}"
+                                              ToolTip="{DynamicResource S.Toolbar.CloseOnPointerLeaveTip}"
+                                              Checked="CloseOnPointerLeaveSwitch_Changed" Unchecked="CloseOnPointerLeaveSwitch_Changed"/>
                                     <!-- The model footer under this bar (CaptureSettings.ShowModelHint).
                                          This bar's own: the realtime page shows its line regardless.
                                          Put positively, like the two above it — ticked turns something on. -->
