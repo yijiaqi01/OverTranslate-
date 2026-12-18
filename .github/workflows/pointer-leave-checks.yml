@@ -1,0 +1,25 @@
+name: Pointer leave enhancement checks
+on:
+  push:
+    branches: [feature/auto-close-on-pointer-leave]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Verify countdown behavior
+        run: dotnet run --project tests/PointerLeaveCountdown.Checks -c Release
+      - name: Build Windows application
+        run: dotnet build src/OverTranslate/OverTranslate.csproj -c Release
+      - name: Publish portable Windows build
+        run: dotnet publish src/OverTranslate/OverTranslate.csproj -c Release -r win-x64 --self-contained true -o portable
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OverTranslate-pointer-leave-win-x64
+          path: portable/
